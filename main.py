@@ -149,20 +149,22 @@ def _astar_capped(grid, width, start, goal, cap):
         if expansions > cap:
             return None
         nd = dist + 1
+        # gscore is checked before the grid: most neighbours of an expanded
+        # cell are already scored, and those fail on the first comparison.
         n = p - 1
-        if g[n] and (gs[n] < 0 or nd < gs[n]):
+        if (gs[n] < 0 or nd < gs[n]) and g[n]:
             gs[n] = nd
             push(heap, (f if c > goal_col else f + 2, -nd, n, r, c - 1))
         n = p + 1
-        if g[n] and (gs[n] < 0 or nd < gs[n]):
+        if (gs[n] < 0 or nd < gs[n]) and g[n]:
             gs[n] = nd
             push(heap, (f if c < goal_col else f + 2, -nd, n, r, c + 1))
         n = p - w
-        if g[n] and (gs[n] < 0 or nd < gs[n]):
+        if (gs[n] < 0 or nd < gs[n]) and g[n]:
             gs[n] = nd
             push(heap, (f if r > goal_row else f + 2, -nd, n, r - 1, c))
         n = p + w
-        if g[n] and (gs[n] < 0 or nd < gs[n]):
+        if (gs[n] < 0 or nd < gs[n]) and g[n]:
             gs[n] = nd
             push(heap, (f if r < goal_row else f + 2, -nd, n, r + 1, c))
     return -1
